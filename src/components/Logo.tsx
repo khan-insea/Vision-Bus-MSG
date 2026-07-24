@@ -14,12 +14,12 @@ interface LogoProps {
 /**
  * Reusable Mắt Sài Gòn logo using the SINGLE official image file
  */
-export function LogoIcon({ className = '', size = 'md' }: LogoProps) {
-  const dimensions = {
+export function LogoIcon({ className = '', size }: LogoProps) {
+  const dimensions = size ? {
     sm: 'h-8 sm:h-9 w-auto',
     md: 'h-10 sm:h-11 w-auto',
     lg: 'h-14 sm:h-16 w-auto'
-  }[size];
+  }[size] : '';
 
   return (
     <img
@@ -34,12 +34,12 @@ export function LogoIcon({ className = '', size = 'md' }: LogoProps) {
 /**
  * Reusable Mắt Sài Gòn full logo using the SINGLE official image file
  */
-export function FullLogo({ className = '', size = 'md' }: LogoProps) {
-  const dimensions = {
+export function FullLogo({ className = '', size }: LogoProps) {
+  const dimensions = size ? {
     sm: 'h-9 sm:h-10 w-auto',
     md: 'h-12 sm:h-14 w-auto',
     lg: 'h-18 sm:h-20 w-auto'
-  }[size];
+  }[size] : '';
 
   return (
     <img

@@ -4,8 +4,8 @@
  */
 
 import React, { useState } from 'react';
-import { motion, AnimatePresence } from 'motion/react';
-import { MapPin, Clock, Phone, Globe, MessageSquare, Check, ShieldCheck, Ticket, Printer, Heart } from 'lucide-react';
+import { motion } from 'motion/react';
+import { MapPin, Clock, Phone, Globe, MessageSquare, Check, Heart, Printer } from 'lucide-react';
 import { stationsTimeline } from '../data';
 
 export default function SectionContact() {
@@ -50,18 +50,17 @@ export default function SectionContact() {
       id="contact"
       className="py-24 bg-gradient-to-br from-primary via-primary/95 to-dark text-white relative overflow-hidden scroll-mt-20"
     >
-      {/* Sóng ánh sáng background patterns */}
       <div className="absolute top-0 left-0 right-0 h-24 bg-gradient-to-b from-white/5 to-transparent pointer-events-none" />
-      <div className="absolute top-1/2 left-1/4 w-[600px] h-[600px] bg-secondary/15 rounded-full blur-3xl pointer-events-none animate-pulse duration-[12000s]" />
+      <div className="absolute top-1/2 left-1/4 w-[600px] h-[600px] bg-secondary/15 rounded-full blur-3xl pointer-events-none" />
       <div className="absolute bottom-10 right-10 w-96 h-96 bg-accent/20 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
         <div className="text-center max-w-3xl mx-auto mb-16">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-sm text-accent rounded-full text-xs font-bold tracking-wide uppercase mb-3">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-white/10 backdrop-blur-sm text-white rounded-full text-xs font-bold tracking-wide uppercase mb-3">
             <MessageSquare className="w-3.5 h-3.5" />
-            <span>09 . Liên Hệ & Đồng Hành</span>
+            <span>10 . Liên Hệ & Đồng Hành</span>
           </div>
           <h3 className="text-3xl sm:text-4xl font-extrabold font-heading text-white tracking-tight leading-tight">
             Kết Nối Cùng Vision Bus
@@ -73,19 +72,15 @@ export default function SectionContact() {
 
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-stretch">
           
-          {/* Left Panel: Contact Information & Mock Map (7 cols) */}
+          {/* Left Panel: Contact Info & Map (7 cols) */}
           <div className="lg:col-span-7 flex flex-col justify-between gap-8">
             
-            {/* Main Info Card */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: '-50px' }}
               className="bg-white rounded-3xl p-8 text-dark shadow-xl border border-white/10 text-left relative overflow-hidden"
             >
-              {/* Brand decorative badge */}
-              <div className="absolute top-0 right-0 w-32 h-32 bg-primary/5 rounded-full blur-xl pointer-events-none" />
-
               <div className="flex items-center gap-3.5 mb-6">
                 <div className="w-12 h-12 rounded-2xl bg-primary flex items-center justify-center shadow-md">
                   <Heart className="w-6 h-6 text-white fill-white/20" />
@@ -100,10 +95,7 @@ export default function SectionContact() {
                 </div>
               </div>
 
-              {/* Information list */}
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
-                
-                {/* Địa chỉ & Thời gian */}
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <MapPin className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
@@ -127,7 +119,6 @@ export default function SectionContact() {
                   </div>
                 </div>
 
-                {/* Hotline & Website */}
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
                     <Phone className="w-5 h-5 text-success shrink-0 mt-0.5" />
@@ -170,7 +161,7 @@ export default function SectionContact() {
               </div>
             </motion.div>
 
-            {/* Google Maps Interactive representation */}
+            {/* Google Map iframe */}
             <motion.div
               initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -189,7 +180,6 @@ export default function SectionContact() {
                 className="absolute inset-0 w-full h-full"
               />
 
-              {/* Floating Google Map direction link */}
               <a
                 id="maps-directions-link"
                 href="https://maps.app.goo.gl/oY2Fm7Pz2oKkG6EKA"
@@ -204,9 +194,8 @@ export default function SectionContact() {
 
           </div>
 
-          {/* Right Panel: Integrated Conversion Booking Form (5 cols) */}
+          {/* Right Panel: Booking Form (5 cols) */}
           <div className="lg:col-span-5 relative flex flex-col justify-center">
-            
             <motion.div
               initial={{ opacity: 0, x: 30 }}
               whileInView={{ opacity: 1, x: 0 }}
@@ -228,9 +217,8 @@ export default function SectionContact() {
 
                   <form onSubmit={handleSubmit} className="space-y-4">
                     
-                    {/* Full Name */}
                     <div>
-                      <label className="block text-slate-700 text-xs font-semibold mb-1" htmlFor="contact-name">
+                      <label className="block text-slate-700 text-xs font-bold mb-1" htmlFor="contact-name">
                         Họ và tên bệnh nhân <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -245,10 +233,9 @@ export default function SectionContact() {
                       />
                     </div>
 
-                    {/* Phone & Age Row */}
                     <div className="grid grid-cols-2 gap-4">
                       <div>
-                        <label className="block text-slate-700 text-xs font-semibold mb-1" htmlFor="contact-phone">
+                        <label className="block text-slate-700 text-xs font-bold mb-1" htmlFor="contact-phone">
                           Số điện thoại <span className="text-red-500">*</span>
                         </label>
                         <input
@@ -263,7 +250,7 @@ export default function SectionContact() {
                         />
                       </div>
                       <div>
-                        <label className="block text-slate-700 text-xs font-semibold mb-1" htmlFor="contact-age">
+                        <label className="block text-slate-700 text-xs font-bold mb-1" htmlFor="contact-age">
                           Tuổi <span className="text-red-500">*</span>
                         </label>
                         <input
@@ -281,9 +268,8 @@ export default function SectionContact() {
                       </div>
                     </div>
 
-                    {/* Choose Stop */}
                     <div>
-                      <label className="block text-slate-700 text-xs font-semibold mb-1" htmlFor="contact-station">
+                      <label className="block text-slate-700 text-xs font-bold mb-1" htmlFor="contact-station">
                         Địa điểm khám mong muốn <span className="text-red-500">*</span>
                       </label>
                       <select
@@ -302,9 +288,8 @@ export default function SectionContact() {
                       </select>
                     </div>
 
-                    {/* Notes */}
                     <div>
-                      <label className="block text-slate-700 text-xs font-semibold mb-1" htmlFor="contact-notes">
+                      <label className="block text-slate-700 text-xs font-bold mb-1" htmlFor="contact-notes">
                         Ghi chú triệu chứng bệnh mắt
                       </label>
                       <textarea
@@ -318,7 +303,6 @@ export default function SectionContact() {
                       />
                     </div>
 
-                    {/* Booking CTA button */}
                     <div className="pt-2">
                       <button
                         id="contact-submit-booking-btn"
@@ -343,7 +327,6 @@ export default function SectionContact() {
                   </form>
                 </>
               ) : (
-                /* Ticket detail voucher card directly in place */
                 <div className="text-center space-y-4">
                   <div className="w-12 h-12 bg-success/10 text-success rounded-full flex items-center justify-center mx-auto">
                     <Check className="w-6 h-6 stroke-[3]" />
@@ -407,7 +390,6 @@ export default function SectionContact() {
                 </div>
               )}
             </motion.div>
-
           </div>
 
         </div>

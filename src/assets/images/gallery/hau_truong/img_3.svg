@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" width="100%" height="100%">
+  <rect width="100%" height="100%" fill="#F8FAFC"/>
+  <circle cx="400" cy="300" r="180" fill="#64748B" opacity="0.15"/>
+  <text x="50%" y="42%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="bold" font-size="28" fill="#0F172A">Hậu Trường</text>
+  <text x="50%" y="54%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="900" font-size="48" fill="#0F172A">ẢNH 3</text>
+  <text x="50%" y="82%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" fill="#0F172A" opacity="0.5">Thay thế bằng file ảnh của bạn (JPG/PNG/SVG)</text>
+  <text x="50%" y="88%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-size="12" fill="#0F172A" opacity="0.3">Đường dẫn: src/assets/images/gallery/hau_truong/img_3.svg</text>
+</svg>

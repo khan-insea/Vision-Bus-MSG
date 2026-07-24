@@ -141,7 +141,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
                 <form onSubmit={handleSubmit} className="space-y-4">
                   {/* Full Name */}
                   <div>
-                    <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="fullName">
+                    <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="fullName">
                       Họ và tên bệnh nhân <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
@@ -164,7 +164,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
                   {/* Phone & Age row */}
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="phone">
+                      <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="phone">
                         Số điện thoại <span className="text-red-500">*</span>
                       </label>
                       <div className="relative">
@@ -185,7 +185,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
                     </div>
 
                     <div>
-                      <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="age">
+                      <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="age">
                         Tuổi <span className="text-red-500">*</span>
                       </label>
                       <input
@@ -205,7 +205,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
 
                   {/* Choose Station */}
                   <div>
-                    <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="stationId">
+                    <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="stationId">
                       Địa điểm khám (Trạm dừng) <span className="text-red-500">*</span>
                     </label>
                     <div className="relative">
@@ -231,7 +231,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
 
                   {/* Preferred Time */}
                   <div>
-                    <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="preferredTime">
+                    <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="preferredTime">
                       Khung giờ mong muốn
                     </label>
                     <div className="relative">
@@ -253,7 +253,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
 
                   {/* Notes */}
                   <div>
-                    <label className="block text-slate-700 text-xs font-semibold mb-1.5" htmlFor="notes">
+                    <label className="block text-slate-700 text-xs font-bold mb-1.5" htmlFor="notes">
                       Tình trạng mắt hiện tại / Ghi chú khác
                     </label>
                     <textarea
@@ -273,7 +273,7 @@ export default function BookingModal({ isOpen, onClose, preselectedStationId }: 
                       id="submit-booking-btn"
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full relative py-3 bg-gradient-to-r from-primary to-secondary text-white font-semibold text-sm rounded-xl hover:shadow-lg hover:brightness-105 active:scale-[0.98] transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
+                      className="w-full relative py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm rounded-xl hover:shadow-lg hover:brightness-105 active:scale-[0.98] transition-all duration-200 disabled:opacity-70 disabled:cursor-not-allowed cursor-pointer"
                     >
                       {isSubmitting ? (
                         <span className="flex items-center justify-center gap-2">

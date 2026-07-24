@@ -31,7 +31,7 @@ export default function SectionDoctors() {
   return (
     <section
       id="doctors"
-      className="py-24 bg-white relative overflow-hidden scroll-mt-20"
+      className="py-24 bg-bg-custom relative overflow-hidden scroll-mt-20"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
@@ -39,12 +39,12 @@ export default function SectionDoctors() {
         <div className="text-center max-w-3xl mx-auto mb-20">
           <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold tracking-wide uppercase mb-3">
             <Users className="w-3.5 h-3.5" />
-            <span>05 . Đội Ngũ Chuyên Gia</span>
+            <span>06 . Đội Ngũ Chuyên Gia</span>
           </div>
           <h3 className="text-3xl sm:text-4xl font-extrabold font-heading text-dark tracking-tight leading-tight">
             Những Người Giữ Ánh Sáng
           </h3>
-          <p className="text-slate-500 text-sm mt-2 max-w-xl mx-auto">
+          <p className="text-slate-600 text-base sm:text-lg mt-2 max-w-xl mx-auto font-medium">
             Gặp gỡ những bác sĩ chuyên khoa nhãn khoa đầu ngành của Mắt Sài Gòn luôn tận tâm đồng hành trên mọi dặm hành trình lưu động.
           </p>
         </div>
@@ -59,7 +59,7 @@ export default function SectionDoctors() {
               viewport={{ once: true, margin: '-50px' }}
               transition={{ duration: 0.5, delay: idx * 0.15 }}
               whileHover={{ y: -8 }}
-              className="bg-slate-50/50 rounded-3xl p-5 border border-slate-100 flex flex-col justify-between group hover:bg-white hover:shadow-2xl hover:border-slate-100/50 transition-all duration-300"
+              className="bg-white rounded-3xl p-5 border border-slate-100 flex flex-col justify-between group hover:shadow-2xl transition-all duration-300"
             >
               <div>
                 {/* Doctor Image Container */}
@@ -67,7 +67,7 @@ export default function SectionDoctors() {
                   <img
                     src={doc.image}
                     alt={doc.name}
-                    className="w-full h-full object-cover group-hover:scale-102 transition-transform duration-300"
+                    className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                     referrerPolicy="no-referrer"
                   />
                   {/* Floating badge */}
@@ -85,10 +85,10 @@ export default function SectionDoctors() {
                   <h4 className="text-lg font-bold text-dark font-heading leading-tight">
                     {doc.name}
                   </h4>
-                  <p className="text-slate-500 text-xs font-medium">
+                  <p className="text-slate-600 text-xs sm:text-sm font-bold">
                     {doc.specialty}
                   </p>
-                  <p className="text-slate-400 text-xs leading-relaxed pt-2 line-clamp-3">
+                  <p className="text-slate-500 text-xs sm:text-sm leading-relaxed pt-2 line-clamp-3 font-medium">
                     {doc.bio}
                   </p>
                 </div>
@@ -99,7 +99,7 @@ export default function SectionDoctors() {
                 <button
                   id={`view-doc-profile-${doc.id}`}
                   onClick={() => setSelectedDoctor(doc)}
-                  className="w-full py-2.5 bg-primary/5 group-hover:bg-primary text-primary group-hover:text-white rounded-xl text-xs font-semibold tracking-wide transition-all duration-200 text-center cursor-pointer"
+                  className="w-full py-2.5 bg-primary/10 group-hover:bg-primary text-primary group-hover:text-white rounded-xl text-xs font-bold tracking-wide transition-all duration-200 text-center cursor-pointer"
                 >
                   Xem hồ sơ chuyên môn
                 </button>
@@ -161,8 +161,8 @@ export default function SectionDoctors() {
                   {selectedDoctor.role}
                 </span>
                 <h4 className="font-bold text-lg text-dark font-heading leading-tight">{selectedDoctor.name}</h4>
-                <p className="text-slate-500 text-xs mt-1">{selectedDoctor.specialty}</p>
-                <p className="text-slate-400 text-[11px] font-semibold mt-1">{selectedDoctor.experience}</p>
+                <p className="text-slate-500 text-xs font-bold mt-1">{selectedDoctor.specialty}</p>
+                <p className="text-slate-400 text-[11px] font-bold mt-1">{selectedDoctor.experience}</p>
               </div>
 
               {/* Right Profile Details */}
@@ -193,7 +193,7 @@ export default function SectionDoctors() {
                     <motion.div
                       initial={{ opacity: 0, y: 10 }}
                       animate={{ opacity: 1, y: 0 }}
-                      className="p-3 bg-success/10 text-success rounded-xl text-xs font-semibold flex items-center gap-2"
+                      className="p-3 bg-success/10 text-success rounded-xl text-xs font-bold flex items-center gap-2"
                     >
                       <CheckCircle className="w-4 h-4" />
                       <span>Đã gửi câu hỏi! Bác sĩ sẽ liên hệ bạn sớm nhất.</span>
@@ -211,7 +211,7 @@ export default function SectionDoctors() {
                       <button
                         type="submit"
                         disabled={sending || !questionText.trim()}
-                        className="flex items-center justify-center gap-1.5 px-4 py-2 bg-primary hover:bg-opacity-95 text-white rounded-xl text-xs font-semibold shadow disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
+                        className="flex items-center justify-center gap-1.5 px-4 py-2 bg-primary hover:bg-opacity-95 text-white rounded-xl text-xs font-bold shadow disabled:opacity-50 disabled:cursor-not-allowed transition-all cursor-pointer"
                       >
                         {sending ? (
                           <span>Đang gửi...</span>

@@ -15,5 +15,6 @@ export { default as expertValue } from './sections/expert_value.svg';
 export { default as techValue } from './sections/tech_value.svg';
 export { default as caringValue } from './sections/caring_value.svg';
 
-export { default as logoSaigonEyeHospital } from './logos/logo-msg-kg.png';
+export { default as logoSaigonEyeHospital } from './logos/logo-MatSG-ban-ngang.png';
 
+export { default as topMsg } from './hero/top_msg.jpg';

@@ -19,7 +19,6 @@ export default function SectionPress() {
     setCurrentIndex(prev => (prev === pressItems.length - 1 ? 0 : prev + 1));
   };
 
-  // Autoplay functionality every 6 seconds
   useEffect(() => {
     const timer = setInterval(() => {
       handleNext();
@@ -32,9 +31,8 @@ export default function SectionPress() {
       id="press"
       className="py-24 bg-white relative overflow-hidden scroll-mt-20"
     >
-      {/* Visual gradients */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-primary/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 right-0 w-80 h-80 bg-[#5AA9E6]/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute bottom-0 right-0 w-80 h-80 bg-secondary/5 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
@@ -43,17 +41,16 @@ export default function SectionPress() {
           <div className="text-left max-w-2xl">
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-primary/10 text-primary rounded-full text-xs font-bold tracking-wide uppercase mb-3">
               <Newspaper className="w-3.5 h-3.5" />
-              <span>07 . Truyền Thông & Báo Chí</span>
+              <span>08 . Truyền Thông & Báo Chí</span>
             </div>
             <h3 className="text-3xl sm:text-4xl font-extrabold font-heading text-dark tracking-tight leading-tight">
               Báo Chí Nói Gì Về Chúng Tôi?
             </h3>
-            <p className="text-slate-500 text-sm mt-2">
+            <p className="text-slate-600 text-base sm:text-lg mt-2 font-medium">
               Sự đồng hành, ghi nhận khách quan từ các đơn vị thông tin chính thống tiếp thêm sức mạnh cho hành trình gieo mầm hy vọng.
             </p>
           </div>
 
-          {/* Slider Indicators and Controls */}
           <div className="flex items-center gap-3 self-start md:self-end">
             <button
               id="press-prev-btn"
@@ -86,7 +83,6 @@ export default function SectionPress() {
                 transition={{ duration: 0.4 }}
                 className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center bg-slate-50/70 p-6 md:p-10 rounded-3xl border border-slate-100"
               >
-                {/* Image block (5 cols) */}
                 <div className="md:col-span-5 relative">
                   <div className="aspect-[4/3] rounded-2xl overflow-hidden shadow-sm border border-slate-100">
                     <img
@@ -96,13 +92,11 @@ export default function SectionPress() {
                       referrerPolicy="no-referrer"
                     />
                   </div>
-                  {/* Floating source label */}
                   <div className="absolute top-4 left-4 bg-primary text-white font-bold text-[10px] uppercase tracking-widest px-3 py-1 rounded-full shadow">
                     {pressItems[currentIndex].newspaperName}
                   </div>
                 </div>
 
-                {/* Text / Summary block (7 cols) */}
                 <div className="md:col-span-7 text-left space-y-4">
                   <div className="flex items-center gap-1.5 text-slate-400 text-xs font-semibold">
                     <Calendar className="w-4 h-4" />
@@ -113,7 +107,7 @@ export default function SectionPress() {
                     "{pressItems[currentIndex].title}"
                   </h4>
 
-                  <p className="text-slate-500 text-sm leading-relaxed">
+                  <p className="text-slate-600 text-base leading-relaxed font-medium">
                     {pressItems[currentIndex].summary}
                   </p>
 
@@ -138,7 +132,6 @@ export default function SectionPress() {
             </AnimatePresence>
           </div>
 
-          {/* Dots Navigation indicators */}
           <div className="flex justify-center gap-1.5 mt-8">
             {pressItems.map((_, idx) => (
               <button

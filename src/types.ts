@@ -41,6 +41,7 @@ export interface GalleryItem {
   title: string;
   description: string;
   image: string;
+  images?: string[];
 }
 
 export interface FeatureCard {

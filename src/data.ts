@@ -21,25 +21,25 @@ export const featureCards: FeatureCard[] = [
   {
     id: 'f1',
     title: 'Phát hiện sớm bệnh lý về mắt',
-    description: 'Tầm soát đục thủy tinh thể, Glocom, bệnh lý võng mạc tiểu đường... giúp ngăn ngừa nguy cơ mù lòa vĩnh viễn ở người lớn tuổi.',
+    description: 'Phát hiện sớm bệnh lý về mắt',
     icon: 'Eye'
   },
   {
     id: 'f2',
-    title: 'Đưa dịch vụ nhãn khoa đến gần dân',
-    description: 'Rút ngắn khoảng cách địa lý cho người dân ở vùng sâu, vùng xa, biên giới hay hải đảo của Kiên Giang chưa có điều kiện tiếp cận y tế hiện đại.',
+    title: 'Đưa dịch vụ nhãn khoa đến gần người dân',
+    description: 'Đưa dịch vụ nhãn khoa đến gần người dân',
     icon: 'MapPin'
   },
   {
     id: 'f3',
     title: 'Hỗ trợ điều trị kịp thời',
-    description: 'Kết nối trực tiếp bệnh nhân có bệnh lý nặng về Bệnh viện Mắt Sài Gòn Kiên Giang để phẫu thuật phaco, điều trị kỹ thuật cao với chi phí ưu đãi.',
+    description: 'Hỗ trợ điều trị kịp thời',
     icon: 'Activity'
   },
   {
     id: 'f4',
-    title: 'Bảo vệ thị lực & khoảnh khắc cuộc sống',
-    description: 'Giúp người dân giữ gìn đôi mắt sáng, tự chủ trong sinh hoạt, lao động và trọn vẹn niềm vui bên gia đình, con cháu.',
+    title: 'Bảo vệ thị lực và chất lượng cuộc sống',
+    description: 'Bảo vệ thị lực và chất lượng cuộc sống',
     icon: 'Heart'
   }
 ];
@@ -123,6 +123,45 @@ export const doctorsData: Doctor[] = [
   }
 ];
 
+// Import all gallery images in the subfolders dynamically using Vite's glob import
+const localGalleryImages = import.meta.glob('/src/assets/images/gallery/**/*.{png,jpg,jpeg,svg,webp}', { eager: true, import: 'default' });
+
+const categoryFolders: Record<string, string> = {
+  'khám và tầm soát': 'kham_va_tam_soat',
+  'hoạt động bác sĩ': 'hoat_dong_bac_si',
+  'người dân tham gia': 'nguoi_dan_tham_gia',
+  'địa phương': 'dia_phuong',
+  'hậu trường': 'hau_truong',
+  'khoảnh khắc đáng nhớ': 'khoankhac_dang_nho'
+};
+
+// Helper to generate 20 thematic images for each gallery item
+const getThematicImages = (category: string, primaryImage: string): string[] => {
+  const folder = categoryFolders[category] || 'kham_va_tam_soat';
+  
+  // Get matching files
+  const matchingKeys = Object.keys(localGalleryImages).filter(key => 
+    key.includes(`/gallery/${folder}/img_`)
+  );
+  
+  // Sort them numerically (e.g. img_2.svg before img_10.svg)
+  matchingKeys.sort((a, b) => {
+    const numA = parseInt(a.match(/img_(\d+)\./)?.[1] || '0', 10);
+    const numB = parseInt(b.match(/img_(\d+)\./)?.[1] || '0', 10);
+    return numA - numB;
+  });
+
+  const urls = matchingKeys.map(key => localGalleryImages[key] as string);
+  
+  // If we have local images, use them. Otherwise fallback.
+  if (urls.length > 0) {
+    return urls;
+  }
+  
+  // Ultimate fallback
+  return [primaryImage];
+};
+
 // Section 06 - Khoảnh khắc của niềm tin (Gallery Masonry)
 export const galleryItems: GalleryItem[] = [
   {
@@ -130,56 +169,64 @@ export const galleryItems: GalleryItem[] = [
     category: 'khám và tầm soát',
     title: 'Đo khúc xạ công nghệ cao',
     description: 'Bác sĩ đo mắt cho em nhỏ học sinh tiểu học tại huyện đảo Kiên Hải.',
-    image: galleryEyeTest
+    image: getThematicImages('khám và tầm soát', galleryEyeTest)[0] || galleryEyeTest,
+    images: getThematicImages('khám và tầm soát', galleryEyeTest)
   },
   {
     id: 'g2',
     category: 'hoạt động bác sĩ',
     title: 'Khám đáy mắt lưu động',
     description: 'Bác sĩ Mỹ Dung sử dụng thiết bị cầm tay chuyên dụng soi võng mạc cho cụ già.',
-    image: galleryEyeTest
+    image: getThematicImages('hoạt động bác sĩ', galleryEyeTest)[0] || galleryEyeTest,
+    images: getThematicImages('hoạt động bác sĩ', galleryEyeTest)
   },
   {
     id: 'g3',
     category: 'người dân tham gia',
     title: 'Nụ cười tìm lại ánh sáng',
     description: 'Cụ bà 75 tuổi tại Gò Quao cười rạng rỡ khi mắt sáng khỏe trở lại sau khi tháo băng.',
-    image: galleryHappyPatient
+    image: getThematicImages('người dân tham gia', galleryHappyPatient)[0] || galleryHappyPatient,
+    images: getThematicImages('người dân tham gia', galleryHappyPatient)
   },
   {
     id: 'g4',
     category: 'địa phương',
     title: 'Hành trình vượt sông nước',
     description: 'Xe Vision Bus và đoàn y tế vượt phà mang trang thiết bị tới xã vùng sâu U Minh Thượng.',
-    image: galleryBus
+    image: getThematicImages('địa phương', galleryBus)[0] || galleryBus,
+    images: getThematicImages('địa phương', galleryBus)
   },
   {
     id: 'g5',
     category: 'hậu trường',
     title: 'Chuẩn bị từ hừng đông',
     description: 'Các điều dưỡng sắp xếp máy móc, thuốc nhỏ mắt sẵn sàng tiếp đón bà con từ 6 giờ sáng.',
-    image: galleryEyeTest
+    image: getThematicImages('hậu trường', galleryEyeTest)[0] || galleryEyeTest,
+    images: getThematicImages('hậu trường', galleryEyeTest)
   },
   {
     id: 'g6',
     category: 'khoảnh khắc đáng nhớ',
     title: 'Sáng mắt - Sáng cả niềm tin',
     description: 'Bức ảnh lưu niệm xúc động cùng tập thể bà con xã đảo Lại Sơn, huyện Kiên Hải.',
-    image: galleryHappyPatient
+    image: getThematicImages('khoảnh khắc đáng nhớ', galleryHappyPatient)[0] || galleryHappyPatient,
+    images: getThematicImages('khoảnh khắc đáng nhớ', galleryHappyPatient)
   },
   {
     id: 'g7',
     category: 'khám và tầm soát',
     title: 'Tư vấn bệnh lý Glaucoma',
     description: 'Kiểm tra nhãn áp sớm giúp phòng tránh thiên đầu thống cho người lớn tuổi tại Giồng Riềng.',
-    image: galleryEyeTest
+    image: getThematicImages('khám và tầm soát', galleryEyeTest)[0] || galleryEyeTest,
+    images: getThematicImages('khám và tầm soát', galleryEyeTest)
   },
   {
     id: 'g8',
     category: 'khoảnh khắc đáng nhớ',
     title: 'Niềm vui của người mẹ Khmer',
     description: 'Khám mắt và tặng quà cho đồng bào Khmer nghèo tại huyện Châu Thành.',
-    image: galleryHappyPatient
+    image: getThematicImages('khoảnh khắc đáng nhớ', galleryHappyPatient)[0] || galleryHappyPatient,
+    images: getThematicImages('khoảnh khắc đáng nhớ', galleryHappyPatient)
   }
 ];
 

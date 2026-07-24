@@ -69,14 +69,14 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
     <>
       <header
         id="app-navbar"
-        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
+        className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 flex items-center ${
           isScrolled
-            ? 'glass-panel shadow-md py-3 border-b border-white/20'
-            : 'bg-transparent py-5 border-b border-transparent'
+            ? 'glass-panel shadow-md h-20 lg:h-[88px] border-b border-white/20'
+            : 'bg-transparent h-20 lg:h-[96px] border-b border-transparent'
         }`}
       >
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
-          {/* Logo Brand */}
+        <div className="w-full max-w-none px-4 sm:px-6 lg:px-8 xl:px-12 2xl:px-16 flex items-center justify-between h-full">
+          {/* Logo Brand - Far Left */}
           <a
             id="nav-logo"
             href="#home"
@@ -84,52 +84,60 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
               e.preventDefault();
               window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="flex items-center gap-2 group cursor-pointer"
+            className="flex items-center shrink-0 cursor-pointer"
           >
-            <FullLogo size="sm" />
+            <FullLogo className="h-10 lg:h-11 xl:h-12 2xl:h-[52px] w-auto transition-all duration-200" />
           </a>
 
-          {/* Desktop Navigation */}
-          <nav id="desktop-nav" className="hidden lg:flex items-center gap-1.5">
-            {menuItems.map((item) => {
-              const id = item.href.substring(1);
-              const isActive = activeSection === id;
-              return (
-                <a
-                  key={item.name}
-                  href={item.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    handleNavClick(item.href);
-                  }}
-                  className={`px-3 py-1.5 rounded-full text-xs font-semibold tracking-wide transition-all duration-200 ${
-                    isActive
-                      ? 'bg-primary/10 text-primary'
-                      : 'text-slate-600 hover:text-primary hover:bg-slate-50'
-                  }`}
-                >
-                  {item.name}
-                </a>
-              );
-            })}
-          </nav>
+          {/* Desktop Navigation - Centered horizontally */}
+          <div className="hidden lg:flex items-center justify-center flex-1 min-w-0 px-2 lg:px-4 xl:px-6">
+            <nav id="desktop-nav" className="flex items-center gap-3 lg:gap-4 xl:gap-6 2xl:gap-8">
+              {menuItems.map((item) => {
+                const id = item.href.substring(1);
+                const isActive = activeSection === id;
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      handleNavClick(item.href);
+                    }}
+                    className={`relative py-1 text-sm lg:text-[15px] xl:text-[16px] 2xl:text-[18px] font-semibold tracking-wide whitespace-nowrap transition-colors duration-200 group ${
+                      isActive
+                        ? 'text-primary font-bold'
+                        : 'text-slate-700 hover:text-primary'
+                    }`}
+                  >
+                    <span>{item.name}</span>
+                    {/* Hover and Active Underline Effect */}
+                    <span
+                      className={`absolute bottom-0 left-0 w-full h-[2.5px] bg-primary rounded-full transition-transform duration-200 origin-left ${
+                        isActive ? 'scale-x-100' : 'scale-x-0 group-hover:scale-x-100'
+                      }`}
+                    />
+                  </a>
+                );
+              })}
+            </nav>
+          </div>
 
-          {/* Right Action buttons */}
-          <div className="hidden sm:flex items-center gap-3">
+          {/* Right Action buttons - Far Right */}
+          <div className="hidden lg:flex items-center gap-3 shrink-0">
             <a
-              id="navbar-hotline"
+              id="navbar-contact-btn"
               href="tel:0388498969"
-              className="flex items-center gap-1.5 text-xs font-semibold text-slate-600 hover:text-primary transition-colors duration-200"
+              className="flex items-center justify-center gap-2 px-[20px] h-[48px] bg-white border-2 border-primary text-primary hover:bg-primary hover:text-white text-[16px] font-semibold rounded-full shadow-sm hover:shadow-md hover:scale-[1.02] active:scale-[0.98] transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
-              <Phone className="w-4 h-4 text-secondary" />
-              <span>0388 498 969</span>
+              <Phone className="w-[18px] h-[18px] shrink-0" />
+              <span>Liên hệ</span>
             </a>
             <button
               id="navbar-cta-btn"
               onClick={onOpenBooking}
-              className="flex items-center gap-1.5 px-4.5 py-2 bg-gradient-to-r from-primary to-secondary hover:shadow-md hover:brightness-105 active:scale-[0.98] text-white text-xs font-bold rounded-full transition-all duration-200 cursor-pointer"
+              className="flex items-center justify-center gap-2 px-[24px] h-[48px] bg-gradient-to-r from-primary to-secondary hover:shadow-md hover:scale-[1.02] active:scale-[0.98] text-white text-[16px] font-semibold rounded-full transition-all duration-200 cursor-pointer whitespace-nowrap"
             >
-              <Calendar className="w-3.5 h-3.5" />
+              <Calendar className="w-[18px] h-[18px] shrink-0" />
               <span>Đăng ký khám</span>
             </button>
           </div>
@@ -227,7 +235,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                 <a
                   id="drawer-hotline"
                   href="tel:0388498969"
-                  className="flex items-center justify-center gap-2 py-3 border border-slate-200 text-slate-700 font-semibold text-xs rounded-xl hover:bg-slate-50 transition-colors"
+                  className="flex items-center justify-center gap-2 py-3 border border-slate-200 text-slate-700 font-semibold text-sm rounded-xl hover:bg-slate-50 transition-colors"
                 >
                   <Phone className="w-4 h-4 text-primary" />
                   <span>Tổng đài: 0388 498 969</span>
@@ -238,7 +246,7 @@ export default function Navbar({ onOpenBooking }: NavbarProps) {
                     setIsMobileMenuOpen(false);
                     onOpenBooking();
                   }}
-                  className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold text-xs rounded-xl shadow-md hover:brightness-150 transition-all text-center cursor-pointer"
+                  className="w-full py-3 bg-gradient-to-r from-primary to-secondary text-white font-bold text-sm rounded-xl shadow-md hover:brightness-150 transition-all text-center cursor-pointer"
                 >
                   Đăng ký khám miễn phí
                 </button>
